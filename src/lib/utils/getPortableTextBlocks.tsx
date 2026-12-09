@@ -1,4 +1,4 @@
-import {BlockDefinition, defineArrayMember} from 'sanity'
+import {BlockDefinition, BlockMarksDefinition, defineArrayMember, typed} from 'sanity'
 
 export const portableTextBlocks = defineArrayMember({
   type: 'block',
@@ -17,7 +17,7 @@ export const portableTextBlocks = defineArrayMember({
     {title: 'Number', value: 'number'},
   ],
   // Marks let you mark up inline text in the block editor.
-  marks: {
+  marks: typed<BlockMarksDefinition>({
     // Decorators usually describe a single property - e.g. a typographic
     // preference or highlighting by editors.
     decorators: [
@@ -29,7 +29,7 @@ export const portableTextBlocks = defineArrayMember({
     ],
     // Annotations can be any object structure - e.g. a link or a footnote.
     // annotations: [],
-  },
+  }),
 })
 
 export function getPortableTextBlocks(options?: Omit<BlockDefinition, 'type' | 'name'>) {

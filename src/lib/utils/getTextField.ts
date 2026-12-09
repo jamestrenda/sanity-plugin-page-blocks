@@ -62,7 +62,7 @@ export function getTextField(
       }),
       ...(text.of ?? []), // Add any additional block types defined by the user
     ],
-    validation: text.validation ?? defaultTextFieldBase.validation,
+    validation: text.validation,
     ...createFieldConfig(text),
   })
 }

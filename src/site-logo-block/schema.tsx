@@ -1,12 +1,15 @@
 import {ImageIcon} from 'lucide-react'
+import {lazy, Suspense} from 'react'
 import {defineField, ObjectDefinition, PreviewConfig} from 'sanity'
 
 import {
   // createFieldConfig,
   createSchema,
 } from '../lib/utils/createSchema'
-import LogoReferenceInput from './input'
 import {SiteLogoBlockConfig} from './types'
+
+// The input imports from Studio's internals `/lazy` entry, which must stay out of the initial load.
+const LogoReferenceInput = lazy(() => import('./input'))
 
 export const schema = (options: SiteLogoBlockConfig): ObjectDefinition => {
   const blockTitle = 'Site Logo'
@@ -41,7 +44,9 @@ export const schema = (options: SiteLogoBlockConfig): ObjectDefinition => {
         type: 'image',
         components: {
           input: (props) => (
-            <LogoReferenceInput {...props} query={options?.query} params={options?.params} />
+            <Suspense fallback={null}>
+              <LogoReferenceInput {...props} query={options?.query} params={options?.params} />
+            </Suspense>
           ),
         },
         // ...createFieldConfig(options)

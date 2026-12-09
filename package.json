@@ -17,66 +17,54 @@
   "license": "MIT",
   "author": "James Trenda <james@trenda.dev>",
   "sideEffects": false,
-  "type": "commonjs",
+  "type": "module",
   "exports": {
     ".": {
       "source": "./src/index.ts",
-      "import": "./dist/index.mjs",
       "default": "./dist/index.js"
     },
     "./action-block": {
       "source": "./src/action-block/types.ts",
-      "import": "./dist/action-block/types.mjs",
       "default": "./dist/action-block/types.js"
     },
     "./article-feed-block": {
       "source": "./src/article-feed-block/types.ts",
-      "import": "./dist/article-feed-block/types.mjs",
       "default": "./dist/article-feed-block/types.js"
     },
     "./article-list-block": {
       "source": "./src/article-list-block/types.ts",
-      "import": "./dist/article-list-block/types.mjs",
       "default": "./dist/article-list-block/types.js"
     },
     "./call-to-action-block": {
       "source": "./src/call-to-action-block/types.ts",
-      "import": "./dist/call-to-action-block/types.mjs",
       "default": "./dist/call-to-action-block/types.js"
     },
     "./carousel-block": {
       "source": "./src/carousel-block/types.ts",
-      "import": "./dist/carousel-block/types.mjs",
       "default": "./dist/carousel-block/types.js"
     },
     "./container-block": {
       "source": "./src/container-block/types.ts",
-      "import": "./dist/container-block/types.mjs",
       "default": "./dist/container-block/types.js"
     },
     "./faq-block": {
       "source": "./src/faq-block/types.ts",
-      "import": "./dist/faq-block/types.mjs",
       "default": "./dist/faq-block/types.js"
     },
     "./hero-block": {
       "source": "./src/hero-block/types.ts",
-      "import": "./dist/hero-block/types.mjs",
       "default": "./dist/hero-block/types.js"
     },
     "./site-logo-block": {
       "source": "./src/site-logo-block/types.ts",
-      "import": "./dist/site-logo-block/types.mjs",
       "default": "./dist/site-logo-block/types.js"
     },
     "./text-block": {
       "source": "./src/text-block/types.ts",
-      "import": "./dist/text-block/types.mjs",
       "default": "./dist/text-block/types.js"
     },
     "./package.json": "./package.json"
   },
-  "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "files": [
     "dist",
@@ -110,12 +98,12 @@
     "@commitlint/config-pnpm-scopes": "^19.8.0",
     "@commitlint/prompt-cli": "^19.8.0",
     "@commitlint/types": "^19.8.0",
-    "@sanity/pkg-utils": "^8.1.27",
-    "@sanity/plugin-kit": "^4.0.20",
+    "@sanity/pkg-utils": "^14.3.5",
+    "@sanity/plugin-kit": "^12.0.0",
     "@sanity/semantic-release-preset": "^5.0.0",
     "@types/react": "^19",
-    "@typescript-eslint/eslint-plugin": "^8.26.1",
-    "@typescript-eslint/parser": "^8.26.1",
+    "@typescript-eslint/eslint-plugin": "^8.58.0",
+    "@typescript-eslint/parser": "^8.58.0",
     "conventional-changelog-conventionalcommits": "^8.0.0",
     "eslint": "^8.57.1",
     "eslint-config-prettier": "^10.1.1",
@@ -127,23 +115,43 @@
     "lint-staged": "^15.5.0",
     "prettier": "^3.5.3",
     "prettier-plugin-packagejson": "^2.5.10",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "sanity": "^4.12.0",
-    "styled-components": "^6.1.19",
-    "typescript": "^5.8.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^7.0.0",
+    "styled-components": "^6.7.0",
+    "typescript": "^6.0.3",
     "vitest": "^3.0.9"
   },
   "peerDependencies": {
-    "@sanity/ui": ">=2.15.13",
     "lucide-react": ">=0.548.0",
-    "react": ">=18",
-    "sanity": ">=3"
+    "react": "^19.2.2",
+    "sanity": "^6.27.0 || ^7.0.0"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22.12"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "exports": {
+      ".": "./dist/index.js",
+      "./action-block": "./dist/action-block/types.js",
+      "./article-feed-block": "./dist/article-feed-block/types.js",
+      "./article-list-block": "./dist/article-list-block/types.js",
+      "./call-to-action-block": "./dist/call-to-action-block/types.js",
+      "./carousel-block": "./dist/carousel-block/types.js",
+      "./container-block": "./dist/container-block/types.js",
+      "./faq-block": "./dist/faq-block/types.js",
+      "./hero-block": "./dist/hero-block/types.js",
+      "./site-logo-block": "./dist/site-logo-block/types.js",
+      "./text-block": "./dist/text-block/types.js",
+      "./package.json": "./package.json"
+    }
+  },
+  "sanityPlugin": {
+    "verifyPackage": {
+      "bannedFiles": false,
+      "oxfmt": false,
+      "oxlint": false
+    }
   }
 }
